@@ -259,21 +259,26 @@ Bundled tools (stdlib Python, run via code execution):
     value matches **no** entry, or **several**, ask the user which option they mean — one short
     question that lists the options, nothing about notation. `scripts/load_catalog.py --check`
     does the same match for a template car.
-- **ACR's toe sign is inverted (game bug) — reason in directions, write the screen number.** In
-  ACR's setup screen a toe value does the **opposite** of what its sign suggests: a **positive**
-  toe value points the wheels **outwards** (toe-**out**), a **negative** one points them
-  **inwards** (toe-**in**). Every toe number the skill stores, reads, or shows is the value **as it
-  appears in the setup screen** — never a "corrected" physical value — so nothing is ever converted
-  on read or write; only the *reasoning* maps:
-  - want **toe-out** (front turn-in bite, rear rotation) → choose a **positive** value;
-  - want **toe-in** (front straight-line stability, rear exit stability) → choose a **negative** value;
-  - reading an existing / captured / imported value → **positive = toe-out, negative = toe-in**.
-  The rally default (**front toe-out + rear toe-in**) is therefore **front positive, rear
-  negative**. **Whenever you give the user toe values** — build report, tweak change table, review,
-  share snippet, import preview — add a one-line warning that ACR's toe sign is inverted, saying
-  which direction the given numbers actually produce and that they must be entered **exactly as
-  given** (don't flip them). Authoritative statement:
-  `references/parameter-reference-template.md` → *Toe*.
+- **ACR's toe sign — positive = toe-in, negative = toe-out. Reason in directions, write the screen
+  number.** In ACR's setup screen a **positive** toe value points the wheels **inwards**
+  (toe-**in**) and a **negative** one points them **outwards** (toe-**out**) — the usual convention.
+  Checked in ACR 0.7 in game (look and feel) and in the game's physics code: the value goes to the
+  steering rod unchanged and makes the toe-in it says. Every toe number the skill stores, reads, or
+  shows is the value **as it appears in the setup screen**; nothing is ever converted on read or
+  write, only the *reasoning* maps:
+  - want **toe-out** (front turn-in bite, rear rotation) → choose a **negative** value;
+  - want **toe-in** (front straight-line stability, rear exit stability) → choose a **positive** value;
+  - reading an existing / captured / imported value → **positive = toe-in, negative = toe-out**.
+  The rally default (**front toe-out + rear toe-in**) is therefore **front negative, rear
+  positive**. **Whenever you give the user toe values** — build report, tweak change table, review,
+  share snippet, import preview — say in words which direction each one gives (e.g. "Toe Front
+  -0.0005 = toe-out"). **Older setups:** until 2026-11-30 this skill held the opposite rule
+  (positive = toe-out, "inverted sign"), which was wrong for ACR 0.7. Toe values in setups it built
+  or tweaked before then point the **opposite** way to what their notes say: go by the number, not
+  the note, and tell the user when a setup you read may be one of those. Authoritative statements:
+  `references/parameter-reference-template.md` → *Toe*, and the version notes
+  (`game-versions/0.7.md` → *Toe sign*: how it was checked). If a later version's notes say the
+  sign changed, they win.
 - **Notion scope is `ACR Setup Engineer` only — never search broadly.** Navigate the hierarchy
   explicitly by name starting from the `ACR Setup Engineer` root; do not issue workspace-wide Notion
   searches to locate setup data, guidelines, or parameters. If a Notion API call returns results
@@ -467,6 +472,6 @@ its own `Parameters` page (`references/edit-catalog.md`).
 - **LSD ramp (power/coast)**: lower angle = more lock. **Preload / plates** = base lock / number
   of friction plates.
 - **ARB**: front stiffer → understeer; rear stiffer → oversteer.
-- **Toe sign (ACR bug)**: positive setup-screen value = toe-**out**; negative = toe-**in** (see the
-  core rule above).
+- **Toe sign**: positive setup-screen value = toe-**in**; negative = toe-**out** (see the core rule
+  above).
 - **Surfaces**: tarmac (stiffer, higher pressure), gravel & snow (softer, lower pressure).

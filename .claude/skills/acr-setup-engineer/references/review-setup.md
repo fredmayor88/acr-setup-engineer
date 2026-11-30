@@ -145,10 +145,11 @@ if a change you'd make goes **against** one of the user's guidelines, say so in 
 (*"this goes against your 'prefer understeer on entry' guideline — your call"*). A concern no longer
 needs a citation to be raised; the mechanic's judgement of the stage is reason enough.
 
-> **Toe values read inverted** (`SKILL.md` → *ACR's toe sign is inverted*): a **positive** stored
-> toe is toe-**out**, a **negative** one is toe-**in**. Judge a toe value by that direction, say the
-> direction in words whenever the review mentions a toe number, and add the one-line inversion
-> warning. Any suggested value is likewise given as a screen number.
+> **Toe values** (`SKILL.md` → *ACR's toe sign*): a **positive** stored toe is toe-**in**, a
+> **negative** one is toe-**out**. Judge a toe value by that direction and say the direction in
+> words whenever the review mentions a toe number. A setup the skill built or tweaked before
+> 2026-11-30 chose its toe sign on the old, wrong rule: its notes may claim the opposite direction —
+> go by the number and point that out. Any suggested value is likewise given as a screen number.
 
 ### 6. Produce the review
 Talk like a mechanic to their driver: direct, plain words, no jargon the user hasn't used, no
@@ -208,5 +209,5 @@ manually.
 - **Stay within `ACR Setup Engineer` scope** — same name-resolution and scope rules as every other
   workflow.
 - **Drivetrain-aware** — apply only guideline lines tagged `[All]` or the car's drivetrain.
-- **Toe sign is inverted** — positive = toe-out, negative = toe-in; say which direction a toe value
-  actually gives and warn about the inversion whenever the review quotes one.
+- **Toe: positive = toe-in, negative = toe-out** — say which direction a toe value gives whenever
+  the review quotes one.

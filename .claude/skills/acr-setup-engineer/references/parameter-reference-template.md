@@ -164,16 +164,15 @@ Rear Toe In enhances cornering stability by creating lateral force and improving
 
 Rally setups often use slight Front Toe Out for better responsiveness and Rear Toe In for balanced cornering stability. Toe settings balance stability and agility based on driving needs.
 
-**⚠️ Sign convention in ACR — the setup screen's toe sign is inverted (game bug).** *(Skill note,
-not in-game text.)* The number the setup screen shows does the **opposite** of what its sign
-suggests:
+**Sign convention in ACR.** *(Skill note, not in-game text.)* Checked in ACR 0.7, in game and in
+the game's physics code:
 
-- **positive** toe value → the wheels point **outwards** = toe-**out**
-- **negative** toe value → the wheels point **inwards** = toe-**in**
+- **positive** toe value → the wheels point **inwards** = toe-**in**
+- **negative** toe value → the wheels point **outwards** = toe-**out**
 
-So the usual rally alignment — **front toe-out + rear toe-in** — is entered as a **positive front
-toe** and a **negative rear toe**. Enter the numbers exactly as given; they are already written in
-the setup screen's (inverted) convention, so don't flip them yourself.
+So the usual rally alignment — **front toe-out + rear toe-in** — is entered as a **negative front
+toe** and a **positive rear toe**. (Until 2026-11-30 this note said the opposite — an "inverted"
+sign. That was wrong for ACR 0.7.)
 
 ### Tyre Type
 

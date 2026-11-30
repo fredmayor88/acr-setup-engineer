@@ -198,11 +198,10 @@ It doesn't get in your way, and there's plenty here for you:
 
 - **Assetto Corsa Rally is in early access.** Tyres, physics and settings shift between builds.
   Treat every setup as a strong, reasoned starting point — verify in-game.
-- **The game's toe sign is inverted** (an ACR bug): a **positive** toe value in the setup screen
-  actually points the wheels **outwards** (toe-out), a negative one points them inwards (toe-in).
-  The skill knows this — it picks toe with the inversion in mind, gives you the number to type in
-  as-is, and reminds you of it every time it hands you toe values. Enter them exactly as given;
-  don't flip the sign yourself.
+- **Toe: positive = toe-in, negative = toe-out.** That's how ACR's setup screen works (checked in
+  ACR 0.7). Earlier versions of this skill said the sign was inverted; that was wrong, so toe values
+  in setups it made before 2026-11-30 point the opposite way to what their notes say. The skill
+  tells you which direction every toe value it hands you gives.
 - **This won't make you fast on its own.** It removes the guessing from setup work. The driving is
   still yours.
 - **It needs Notion** for the full experience (free account is fine). Save-file recovery works

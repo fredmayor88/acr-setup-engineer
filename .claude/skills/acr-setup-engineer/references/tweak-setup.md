@@ -163,14 +163,14 @@ Each time the user gives feedback, run one round — **all in chat, no Notion wr
 
   The user may correct any proposed value here — re-validate any user-supplied value against the
   catalog before accepting it.
-- **Toe changes — the game's sign is inverted** (`SKILL.md` → *ACR's toe sign is inverted*).
-  Decide the direction physically (more front toe-out to sharpen turn-in, more rear toe-in to
-  steady the exit), then express it as the **setup-screen number**: toe-out ⇒ **positive**, toe-in
-  ⇒ **negative**; more toe-out = number **up**, more toe-in = number **down**. Read the working
-  setup's current toe the same way (positive = toe-out) and never convert a stored value. Whenever
-  a round's change table contains a toe row, append the one-line warning under it: *"Note: ACR
-  shows toe with an **inverted sign** — the proposed `{value}` is toe-**{out/in}**. Enter it
-  exactly as given."*
+- **Toe changes** (`SKILL.md` → *ACR's toe sign*). Decide the direction physically (more front
+  toe-out to sharpen turn-in, more rear toe-in to steady the exit), then express it as the
+  **setup-screen number**: toe-out ⇒ **negative**, toe-in ⇒ **positive**; more toe-out = number
+  **down**, more toe-in = number **up**. Read the working setup's current toe the same way
+  (positive = toe-in) and never convert a stored value. If the working setup was built or tweaked
+  by this skill before 2026-11-30, its toe sign was chosen on the old, wrong rule — say so before
+  changing toe. Whenever a round's change table contains a toe row, append one line under it:
+  *"Toe: the proposed `{value}` is toe-**{in/out}** (in ACR positive = toe-in)."*
 - **Apply the changes to the in-chat working setup** — the proposed values become the new current
   values, so the **next** round's "Current" column reflects everything so far. Then tell the user
   to **test in-game and report back**, and iterate. **Do not write to Notion.**
@@ -241,8 +241,9 @@ When the user asks to save (and not before):
   the outcome*: the **one-line dated verdict in `Notes`**, and the full record in a dated
   collapsed **"Driving feedback — {date}"** toggle in this page body. (Its car-level `Log` entry
   was already written when the interview ended — don't write it again.)
-  Plus, when the car has toe parameters, the same **visible** toe-sign warning line a build writes
-  (`build-setup.md` step 11): positive = toe-out, negative = toe-in, enter exactly as stored.
+  Plus, when the car has toe parameters, the same **visible** toe line a build writes
+  (`build-setup.md` step 11): which direction each toe value gives (positive = toe-in, negative =
+  toe-out), enter exactly as stored.
   2. Toggle **"Full justification"** — per-section reasoning for every parameter (same format as
      `build-setup`: grouped by section and ordered by each parameter's `Order`; short headings +
      bullets), covering changed and unchanged parameters so the reasoning is self-contained.
@@ -275,8 +276,9 @@ braking effect."* Omit it when the car has no brake disc/caliper params.
 - **Interview on vague feedback** — when the user can't pin down what's wrong, run
   `driving-feedback-interview.md` before proposing values; a wrong diagnosis wastes the whole round.
 - **Major before fine** — order changes by the fix-order ladder; the user's own words override it.
-- **Toe sign is inverted** — toe-out ⇒ positive, toe-in ⇒ negative; read stored toe the same way,
-  never convert it, and warn the user whenever a toe value is proposed or saved.
+- **Toe: positive = toe-in, negative = toe-out** — toe-out ⇒ negative, toe-in ⇒ positive; read
+  stored toe the same way, never convert it, and say the direction whenever a toe value is proposed
+  or saved.
 - **Cite the reason** — every changed parameter must reference the feedback phrase, guideline tag,
   or stage fact driving it.
 - **Stay within `ACR Setup Engineer` scope** — same name-resolution rules as every other workflow.

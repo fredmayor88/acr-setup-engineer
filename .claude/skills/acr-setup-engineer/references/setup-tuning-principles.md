@@ -347,12 +347,11 @@ sideways; front toe-in adds straight-line stability but resists turning (underst
 `[RWD]`); rear toe-out adds rotation/oversteer. **Don't overdo toe** — it scrubs and slows the
 car. Rally default: **front toe-out + rear toe-in**.
 
-> **⚠️ Sign is inverted in ACR (game bug).** The setup screen's toe value does the *opposite* of
-> what its sign suggests: **positive = toe-out** (wheels point outwards), **negative = toe-in**.
-> So the rally default above is entered as **front positive, rear negative**; "more toe-out" means
-> moving the number **up**, "more toe-in" means moving it **down**. Values are always stored and
-> reported in this screen convention — never converted — and the user is **warned** about the
-> inversion whenever toe values are handed to them (`SKILL.md` → *ACR's toe sign is inverted*).
+> **Sign in ACR:** **positive = toe-in** (wheels point inwards), **negative = toe-out**. So the
+> rally default above is entered as **front negative, rear positive**; "more toe-out" means moving
+> the number **down**, "more toe-in" means moving it **up**. Values are always stored and reported
+> as the screen's numbers — never converted — with the direction said in words whenever toe values
+> are handed to the user (`SKILL.md` → *ACR's toe sign*).
 
 ### Brakes `[All]`
 

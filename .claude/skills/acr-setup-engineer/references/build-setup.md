@@ -477,11 +477,11 @@ would rather just have a setup now, build one.
      move them only on a reported pressure symptom. Without a baseline and without a
      notes rule, start in the upper half of the legal range
      (`setup-tuning-principles.md` → *Tyre pressure*).
-   - **Toe — the game's sign is inverted** (`SKILL.md` → *ACR's toe sign is inverted*): decide the
-     direction physically (front toe-out for turn-in, rear toe-in for exit stability — the rally
-     default), then write it as the **setup-screen number**: toe-out ⇒ **positive**, toe-in ⇒
-     **negative**. Read a baseline's / reference's stored toe the same way (positive = toe-out).
-     Never convert a stored value — flag it in the report (step 12) instead.
+   - **Toe** (`SKILL.md` → *ACR's toe sign*): decide the direction physically (front toe-out for
+     turn-in, rear toe-in for exit stability — the rally default), then write it as the
+     **setup-screen number**: toe-out ⇒ **negative**, toe-in ⇒ **positive**. Read a baseline's /
+     reference's stored toe the same way (positive = toe-in). Never convert a stored value — flag it
+     in the report (step 12) instead.
 
    If a parameter is pulled in conflicting directions by two
    authored layers (global/surface/per-car guidelines vs. the stated intent) in a way that
@@ -599,9 +599,9 @@ would rather just have a setup now, build one.
      This is the same information as the step 12 chat report, stored permanently so the user can revisit
      the reasoning on their phone without expanding the detail toggle.
      - Then, when the car has toe parameters, one **visible** line (not in a toggle — it's read
-       while entering values in-game): *"⚠️ Toe: ACR's setup screen has an **inverted** toe sign —
-       positive = toe-**out**, negative = toe-**in**. Enter the row's toe values exactly as stored
-       ({front value} = toe-{out/in} front, {rear value} = toe-{out/in} rear)."*
+       while entering values in-game): *"Toe: {front value} = toe-{in/out} front, {rear value} =
+       toe-{in/out} rear (in ACR positive = toe-in, negative = toe-out). Enter them exactly as
+       stored."*
    - When a baseline anchor was used (step 4), add a toggle **"Changes from the stock baseline"** —
      one line per parameter that moved: `default value → new value` + a one-line reason, in
      fix-order ladder order. Parameters left at the default are **not** listed; say how many were
@@ -652,12 +652,10 @@ would rather just have a setup now, build one.
      the preset and the surface — plus the game version, and, when the loader's `fallback` was
      `"Gravel"`, that the Snow anchor is the gravel preset because the game has no Snow default for
      this car.
-   - **Toe sign warning — always include it when the setup has toe values.** Add this one-line note
-     to the chat report: *"Note: ACR's setup screen shows toe with an **inverted sign** (game bug) —
-     a **positive** value is toe-**out**, a **negative** value is toe-**in**. The numbers above are
-     already in the game's convention, so enter them exactly as given: `Toe Front {value}` gives you
-     toe-{out/in} at the front, `Toe Rear {value}` gives toe-{out/in} at the rear."* Fill in the
-     actual directions from the chosen values. Omit it only if the car has no toe parameters.
+   - **Toe directions — always include them when the setup has toe values.** Add this one-line note
+     to the chat report: *"Toe: `Toe Front {value}` gives toe-{in/out} at the front, `Toe Rear
+     {value}` gives toe-{in/out} at the rear (in ACR positive = toe-in, negative = toe-out)."* Fill
+     in the actual directions from the chosen values. Omit it only if the car has no toe parameters.
    - **Brake disc/caliper availability caveat.** If the setup includes **both** a `Brake Discs`
      and a `Brake Calipers` selection (front and/or rear), add this one-line note to the chat
      report: *"Note: the in-game **calipers available depend on the selected brake disc**, so this
@@ -687,9 +685,9 @@ would rather just have a setup now, build one.
 - **Tyre pressure follows the game version notes.** Where the notes give a rule for the surface,
   it is the anchor (0.7: tarmac 28 psi hot, cold start below it); where they don't, hold the
   default's pressures unless a symptom or a gauge reading points at them.
-- **Toe sign is inverted** — pick the direction physically, write the screen number (toe-out ⇒
-  positive, toe-in ⇒ negative), store/read it unconverted, and **warn the user** in both the page
-  body and the chat report.
+- **Toe: positive = toe-in, negative = toe-out** — pick the direction physically, write the screen
+  number (toe-out ⇒ negative, toe-in ⇒ positive), store/read it unconverted, and **say the
+  direction** in both the page body and the chat report.
 - **Fix major before fine** — work the ladder (tyre → diff → height/springs → ARBs → dampers →
   alignment → brake bias), and let what the driver actually reported override it.
 - Legal by construction: pick from `Discrete steps` when set, else a target within `Min..Max`

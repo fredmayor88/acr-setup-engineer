@@ -474,10 +474,9 @@ Electronics & Aerodynamics (8000) (Additional Lights toggle not captured — omi
 
 > **Stored values are setup-screen values.** Every value column holds the number **as the game's
 > setup screen shows it**, never a normalised or sign-corrected one. This matters for `Toe Front` /
-> `Toe Rear`: ACR's toe sign is **inverted** (positive = toe-**out**, negative = toe-**in**), and
-> both catalog ranges and `Setups` values keep that convention untouched — the interpretation
-> happens in the reasoning and in the warning shown to the user (`SKILL.md` → *ACR's toe sign is
-> inverted*).
+> `Toe Rear`: in ACR positive = toe-**in**, negative = toe-**out**, and both catalog ranges and
+> `Setups` values keep the screen's numbers untouched — the interpretation happens in the
+> reasoning and in the direction stated to the user (`SKILL.md` → *ACR's toe sign*).
 
 **Car-specific extras** not in this list (AWD centre/front diffs, damper bump/rebound *transitions*,
 engine/throttle map, master-cylinder variants, adjustable aero, …) get a number **inside the right
