@@ -47,7 +47,7 @@ GAME_VERSION = read_game_version_file()
 
 # Base of the ACR Car Lab, where each template's `gearing_tool:` link points. A car's page is
 # this + its template slug + '/gears/' (tests/test_car_templates.py pins the same shape).
-CAR_LAB_BASE = 'https://fredmayor88.github.io/acr-car-lab/'
+CAR_LAB_BASE = 'https://acr-car-lab.fredmayor.me/'
 
 # template slug -> presets asset basename
 CAR_MAP = {

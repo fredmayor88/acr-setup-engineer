@@ -112,7 +112,7 @@ class TestCarTemplates(unittest.TestCase):
             with self.subTest(template=os.path.basename(path)):
                 self.assertEqual(
                     doc.get('gearing_tool'),
-                    f'https://fredmayor88.github.io/acr-car-lab/{slug}/gears/',
+                    f'https://acr-car-lab.fredmayor.me/{slug}/gears/',
                     'gearing_tool must point at this template\'s own ACR Car Lab page')
                 self.assertNotIn('gearing_chart', doc,
                                   'gearing_chart was replaced by gearing_tool')
@@ -127,7 +127,7 @@ class TestCarTemplates(unittest.TestCase):
         import extract_car_catalog as E
         header = E.bootstrap_header('lancia-stratos')
         self.assertIn(
-            'gearing_tool: "https://fredmayor88.github.io/acr-car-lab/lancia-stratos/gears/"',
+            'gearing_tool: "https://acr-car-lab.fredmayor.me/lancia-stratos/gears/"',
             header)
         # it belongs in the header block, after `source:` — where refresh_header keeps it
         self.assertLess(header.index('source:'), header.index('gearing_tool:'))

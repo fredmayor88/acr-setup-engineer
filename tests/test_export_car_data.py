@@ -518,7 +518,7 @@ class Sitemap(unittest.TestCase):
 
     def test_it_lists_the_picker_and_every_car_gearing_page(self):
         xml = render_sitemap(self.CARS)
-        base = 'https://fredmayor88.github.io/acr-car-lab/'
+        base = 'https://acr-car-lab.fredmayor.me/'
         self.assertIn(f'<loc>{base}</loc>', xml)
         for c in self.CARS:
             self.assertIn(f'<loc>{base}' + c['slug'] + '/gears/</loc>', xml)
@@ -597,37 +597,23 @@ class WriteCarPages(unittest.TestCase):
                                  render_redirect_page('lancia-stratos', 'Lancia Stratos HF'))
 
 
-class PickerPromo(unittest.TestCase):
-    COPY = ('Want a setup, not just the numbers? '
-            '<a href="https://github.com/fredmayor88/acr-setup-engineer">ACR Setup Engineer</a>'
-            ' — a free Claude skill that tunes a car to how you drive and saves it to your '
-            'Notion.')
+class PickerFooter(unittest.TestCase):
+    """The footer line is the site's <site-footer> element: its copy lives in acr-car-lab's
+    js/footer.js, and the picker only holds the tag and loads the module that defines it."""
 
     def page(self):
         return render_index_page([{'slug': 'lancia-stratos', 'name': 'Lancia Stratos HF'}])
 
-    def test_the_picker_ends_with_the_approved_line(self):
+    def test_the_picker_ends_with_the_footer_element(self):
         html = self.page()
-        self.assertIn(f'<p class="promo">{self.COPY}', html)
-        self.assertGreater(html.index('class="promo"'), html.index('</ul>'))
+        self.assertEqual(html.count('<site-footer></site-footer>'), 1)
+        self.assertGreater(html.index('<site-footer>'), html.index('</ul>'))
+        self.assertIn('<script type="module" src="js/sitefooter.js"></script>', html)
 
-    def test_it_opens_in_the_same_tab(self):
-        self.assertNotIn('target=', self.page())
-
-    ISSUES = ' · <a href="https://github.com/fredmayor88/acr-car-lab/issues">Issues and feedback</a>'
-
-    def test_the_issues_link_follows_the_promo_on_the_same_line(self):
-        # the promo copy stays word for word; the issues link closes the same paragraph
-        # then the site changelog, last
-        self.assertIn(f'<p class="promo">{self.COPY}{self.ISSUES} · <a href="changelog/">Changelog</a></p>',
-                      self.page())
-
-    def test_the_issues_link_is_untracked_like_the_promo(self):
+    def test_no_copy_of_the_footer_line_in_the_page(self):
         html = self.page()
-        line = html[html.index('<p class="promo">'):]
-        line = line[:line.index('</p>')]
-        self.assertNotIn('data-goatcounter-click', line)
-        self.assertNotIn('onclick', line)
+        self.assertNotIn('class="promo"', html)
+        self.assertNotIn('acr-setup-engineer', html)
 
 
 class ThemeInPages(unittest.TestCase):

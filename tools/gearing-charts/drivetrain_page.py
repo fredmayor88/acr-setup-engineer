@@ -573,18 +573,15 @@ Assetto Corsa Rally: layout, gearing settings, final drive formula and measureme
       <h3>Data</h3>
       <p class="limits">{data_line}</p>
     </div>
-    <p class="promo">{promo}</p>
+    <site-footer></site-footer>
   </div>
 </div>
 <script type="module" src="{root}js/drivetrain.js"></script>
 </body></html>
 """
 
-PROMO = ('Want a setup, not just the numbers? <a href="https://github.com/fredmayor88/'
-         'acr-setup-engineer" data-track="click-setup-engineer">ACR Setup Engineer</a> — a free '
-         'Claude skill that tunes a car to how you drive and saves it to your Notion. · '
-         '<a href="https://github.com/fredmayor88/acr-car-lab/issues" '
-         'data-track="click-issues">Issues and feedback</a>')
+# The footer line is the site's <site-footer> element (js/sitefooter.js in acr-car-lab), so
+# its copy lives in the site, not here.
 
 
 def facts_html(doc, template_text, cal, notes, game_version):
@@ -628,5 +625,4 @@ def render_drivetrain_page(doc, template_text, cal, notes, game_version=None, ge
         facts=facts_html(doc, template_text, cal, notes, game_version),
         workings=workings_html(doc, cal, notes),
         measured=measured_html(doc, cal),
-        data_line=esc(data_line(game_version, generated)),
-        promo=PROMO)
+        data_line=esc(data_line(game_version, generated)))

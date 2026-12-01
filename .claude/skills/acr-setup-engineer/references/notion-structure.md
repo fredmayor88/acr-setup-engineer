@@ -667,7 +667,7 @@ Then, in order:
    catalog source line when there is no chart), reading `Gearing tool: <gearing_tool URL>`, the URL
    written as a markdown link whose text is `Gearing — {Car} (ACR Car Lab)` and whose target is
    the matching bundled template's `gearing_tool` value — e.g.
-   `Gearing tool: [Gearing — Lancia Stratos (ACR Car Lab)](https://fredmayor88.github.io/acr-car-lab/lancia-stratos/gears/)` —
+   `Gearing tool: [Gearing — Lancia Stratos (ACR Car Lab)](https://acr-car-lab.fredmayor.me/lancia-stratos/gears/)` —
    so it renders as a clickable link on a phone. Say in one sentence what the tool is: interactive
    speed-per-gear charts for every gear set, final drive and rev limit of this car, read from the
    game files. Emit it only when a bundled template matches the car (even if the car's catalog is

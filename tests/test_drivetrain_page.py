@@ -280,7 +280,8 @@ class Pages(unittest.TestCase):
                 self.assertIn('<script type="module" src="../../js/drivetrain.js"></script>', html)
                 self.assertIn('gc.zgo.at/count.js', html)
                 self.assertIn('Read from the ACR 0.6 game files. Generated 2026-09-13.', html)
-                self.assertIn('Issues and feedback', html)
+                self.assertEqual(html.count('<site-footer></site-footer>'), 1)
+                self.assertNotIn('class="promo"', html)
                 name = site_doc(slug)['name']
                 self.assertIn(f'<h1>{D.esc(name)} — drivetrain</h1>', html)
 

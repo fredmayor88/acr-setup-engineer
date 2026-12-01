@@ -248,6 +248,7 @@ final drive, tyres, engine curve, steering lock and rev limit.</p>
       <h3>Data</h3>
       <p class="limits">{data_line}</p>
     </div>
+    <site-footer></site-footer>
   </div>
 </div>
 <script type="module" src="{root}js/drivetrain.js"></script>

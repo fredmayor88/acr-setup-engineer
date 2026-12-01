@@ -327,7 +327,7 @@ straight out of the ACR game files — so they're what the car actually does in 
 brochure figures:
 
 - a **power/torque chart** — the engine curve;
-- a link to the car's page in the **ACR Car Lab** (`https://fredmayor88.github.io/acr-car-lab/`) —
+- a link to the car's page in the **ACR Car Lab** (`https://acr-car-lab.fredmayor.me/`) —
   an interactive tool showing every gear set, final drive and shift point, computed from the game
   files, with the speed readings checked against in-game runs.
 
@@ -792,7 +792,7 @@ Every bundled template is extracted from the ACR game files and says so, with a
 instead, and the car's Notion page names which one it used.
 
 Each carries its power/torque curve and a link to its page in the **ACR Car Lab**
-(`https://fredmayor88.github.io/acr-car-lab/`) — the interactive gearing tool: every gear set,
+(`https://acr-car-lab.fredmayor.me/`) — the interactive gearing tool: every gear set,
 final drive and shift point, computed from the game files, with the speed readings checked
 against in-game runs. The **Peugeot 206 WRC** is the exception for the chart: the game ships no
 engine curve for it, so it has no power/torque chart, but its gearing page exists like every other
