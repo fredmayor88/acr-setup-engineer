@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Shared game-file readers for the car's gearing data (gear sets, tyres, final drives,
-template facts), used by the ACR Car Lab exporter (`export_car_data.py`) and by
+template facts), used by the ACR Car Lab exporter (acr-car-lab's `tools/car-lab/export_car_data.py`) and by
 `calibration.py` / `game_version.py`. The PNG gearing and final-drive charts this module
 used to render were replaced by the ACR Car Lab web tool; the power/torque chart (built
 separately, by `tools/torque-curves`) is the only chart still generated as an image.

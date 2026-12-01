@@ -7,7 +7,6 @@
 # Targets:
 #   make test        run the full test suite
 #   make charts      regenerate every car chart (power/torque only)
-#   make car-lab     regenerate the ACR Car Lab data in ../acr-car-lab
 #   make extract     everything that reads the installed game, in order
 #   make extract-version     write the installed game's version into GAME_VERSION
 #   make check-game-version  abort unless GAME_VERSION matches the installed game
@@ -41,7 +40,7 @@ SKILL_VERSION = $(shell python -c "import subprocess as s; r = s.run(['git','sho
 ZIP = dist/acr-setup-engineer-skill-$(SKILL_VERSION).zip
 
 .PHONY: all test zip check-zip release stamp-version clean charts charts-power \
-        car-lab extract extract-version check-game-version extract-catalogs extract-setups
+        extract extract-version check-game-version extract-catalogs extract-setups
 
 all: test zip
 
@@ -63,18 +62,11 @@ clean:
 # Chart regeneration. Reads the installed game's pak files, so it only runs on a machine with
 # Assetto Corsa Rally; pass --paks if it is not at the default Steam location. Re-run after a
 # game update, then read the diff. The gearing and final-drive charts moved to the ACR Car Lab
-# web tool (see the `car-lab` target below); only the power/torque chart still renders here.
+# web tool (built in the acr-car-lab repo); only the power/torque chart still renders here.
 charts: charts-power
 
 charts-power:
 	python tools/torque-curves/extract_torque_curves.py
-
-# Regenerates every ACR Car Lab JSON and page shell into the sibling acr-car-lab
-# checkout. Reads the installed game's paks, so it only runs on a machine with
-# Assetto Corsa Rally. Re-run after a game update, then commit in acr-car-lab. The game
-# version in the site footer is read from the paks too (ProjectVersion in DefaultGame.ini).
-car-lab:
-	python tools/gearing-charts/export_car_data.py --all
 
 # Writes the installed game's version into the skill's GAME_VERSION file. First step of
 # `make extract`; every bundled file is stamped with this version.
@@ -97,12 +89,13 @@ extract-setups: check-game-version
 	python tools/car-catalog/extract_default_setups.py $(PAKS_FLAG)
 
 # Everything that reads the installed game, in order: version first (every file is stamped with
-# it), then catalogs, default setups, power/torque charts, ACR Car Lab data. Re-run after a game
-# update, read the diff, run `make test`, commit. `extract-version` runs before the two extractors,
+# it), then catalogs, default setups, power/torque charts. Re-run after a game update, read the
+# diff, run `make test`, commit. The ACR Car Lab site is rebuilt from its own repo (acr-car-lab,
+# tools/car-lab), which imports this repo's readers. `extract-version` runs before the two extractors,
 # so their `check-game-version` prerequisite always passes here — `.NOTPARALLEL` keeps that order
 # under `make -j` too, since the check would otherwise race the write.
 .NOTPARALLEL:
-extract: extract-version extract-catalogs extract-setups charts-power car-lab
+extract: extract-version extract-catalogs extract-setups charts-power
 
 # Stamps the release tag into VERSION and commits it, so the archived ZIP (built from HEAD's
 # committed tree, not from a tag ref) self-reports the released version instead of "dev".

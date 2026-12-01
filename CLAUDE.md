@@ -75,8 +75,9 @@ This repo packages a **single self-contained Claude Skill** that builds car setu
   `CAR_MAP` first).
 - `tools/gearing-charts/` — maintainer-only, same requirements. Holds the shared game-file
   readers (gear sets, tyres, final drives, template facts) other tools import, the rev-limit
-  calibration (`calibration.py`), and the ACR Car Lab exporter (`export_car_data.py`, run with
-  `make car-lab`, which writes into the sibling `acr-car-lab` checkout). The per-car gearing and
+  calibration (`calibration.py`). The ACR Car Lab site builds its own data and pages in its own
+  repo (`acr-car-lab`, `tools/car-lab/`), importing these readers from a sibling checkout: nothing
+  in this repo writes the site. The per-car gearing and
   final drive PNG charts this directory used to render were replaced by the ACR Car Lab web tool;
   each template links to its page there through its `gearing_tool:` field. Add new cars to `CARS`
   first.
@@ -184,7 +185,8 @@ screenshots of anything the files already hold — the parameter catalogue in pa
 extractable, and asking for min/max setup screens for it is redoing solved work.
 
 After a game update, run `make extract` once; it refreshes `GAME_VERSION`, every catalog, every
-bundled default setup, the charts and the car-lab data. Then copy `game-versions/<old>.md` to
+bundled default setup and the charts (the ACR Car Lab is rebuilt from its own repo, see its
+README). Then copy `game-versions/<old>.md` to
 `game-versions/<new>.md` and edit what changed — the notes are the one bundled file `make extract`
 does not write. Read the diff, run `make test`, commit. Refresh the version numbers the workflow
 files quote as examples (grep for the old version under `.claude/skills/acr-setup-engineer/`); a

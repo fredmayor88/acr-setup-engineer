@@ -172,7 +172,8 @@ python extract_default_setups.py --car lancia-stratos
 ```
 
 Or, as part of a full refresh after a game update: `make extract` (runs `extract-version`,
-`extract-catalogs`, `extract-setups`, then the charts and car-lab targets in order), or just
+`extract-catalogs`, `extract-setups`, then the charts, in order; the ACR Car Lab is rebuilt from
+its own repo), or just
 `make extract-setups` on its own once the catalogs are current — it checks `GAME_VERSION` against
 the installed game first (its `check-game-version` prerequisite) and aborts with the mismatch until
 you run `make extract-version`, so it can never stamp files with a stale version. Idempotent —
@@ -314,7 +315,7 @@ bootstrapped this way):
      row prefix, car data asset — the first and third are almost always identical; look up the
      `DT_Wheels` prefix by grepping that table's row names for the car, since it can differ
      arbitrarily from the folder name, e.g. `AudiQuattroGr4` → `AudiQuattroGr.4`, literal dot).
-     `export_car_data.py` (step 4 below) imports this same `CARS` table, so one entry serves both.
+     The ACR Car Lab's exporter (`acr-car-lab/tools/car-lab/export_car_data.py`) (step 4 below) imports this same `CARS` table, so one entry serves both.
 2. **Run `python extract_car_catalog.py --car <slug>`** (drop `--car` for a full pass; add
    `--dry-run` to preview). With no existing `<slug>.yaml`, it now bootstraps one from scratch
    instead of erroring: the full `parameters:` block from the game files (identical machinery to
@@ -335,10 +336,10 @@ bootstrapped this way):
    not a final one — README.md's own note about forced-induction disagreement applies. A car with
    no `FC_*_Torque` asset (Peugeot 206 WRC) gets no chart, no `engine_curve:` block, and its
    `max_power`/`max_torque` stay `TODO` — there's no game data to backfill from.
-4. **Run `python ../gearing-charts/export_car_data.py --car <slug>`** to add the car's page to the
-   ACR Car Lab (the sibling `acr-car-lab` checkout) — every gear set's speed per gear, final drive
-   and rev limit, computed from the same game files `make_gearing_chart.py` reads (see that file's
-   docstring: it holds the shared readers `export_car_data.py` imports). A car with no engine
+4. **In the sibling `acr-car-lab` checkout, run `python tools/car-lab/export_car_data.py --car <slug>`**
+   to add the car's page to the ACR Car Lab — every gear set's speed per gear, final drive and rev
+   limit, computed from the same game files `make_gearing_chart.py` reads (see that file's
+   docstring: it holds the shared readers the site's exporter imports). A car with no engine
    curve (206 WRC) still gets a gearing page — the rev limit is resolved separately (see
    `calibration.resolve_rev_limit`) — it just carries no torque/power curve on that page.
 5. **Finish from the in-game car-info screen — one screenshot per car.** That screen carries
@@ -371,7 +372,7 @@ bootstrapped this way):
 `extract_torque_curves.py` titles the power/torque chart from its own `CAR_MAP` display name,
 separate from the template's `car:` field. They must match exactly or a car ships its chart under
 one name and everything else under another (the Lancia Fulvia ran for a while with `Coupé` in the
-template and `Coupe` on its chart). `export_car_data.py` doesn't have this problem — it reads the
+template and `Coupe` on its chart). The ACR Car Lab's exporter (`acr-car-lab/tools/car-lab/export_car_data.py`) doesn't have this problem — it reads the
 display name straight off the template's `car:` field, so the car's ACR Car Lab page can't drift
 out of sync with anything. After changing `CAR_MAP` or a template's `car:` field, re-check:
 
@@ -390,7 +391,7 @@ for _, (slug, display) in sorted(CAR_MAP.items()):
 PY
 ```
 
-`extract_torque_curves.py` and `export_car_data.py` both take `--car <slug>` to re-render a single
+`extract_torque_curves.py` and the ACR Car Lab's exporter (`acr-car-lab/tools/car-lab/export_car_data.py`) both take `--car <slug>` to re-render a single
 car, which is how you avoid rewriting the other templates (and spraying phantom line-ending diffs)
 when only one car changed. `make_gearing_chart.py` has no CLI of its own any more — it's imported
-by `export_car_data.py`, `calibration.py` and `game_version.py` for its game-file readers only.
+by the ACR Car Lab's exporter (`acr-car-lab/tools/car-lab/export_car_data.py`), `calibration.py` and `game_version.py` for its game-file readers only.

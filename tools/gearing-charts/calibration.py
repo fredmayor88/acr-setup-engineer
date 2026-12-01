@@ -203,7 +203,7 @@ def predicted_kmh(rpm, gear, primary, below, free_radius, factor=1.0):
 def run_below(run):
     """The ratio below the gearbox a stored speed run was driven on.
 
-    A run on one of the averaged-axle cars (see export_car_data.AVERAGED_AXLE_CARS) stores every
+    A run on one of the averaged-axle cars (see AVERAGED_AXLE_CARS in acr-car-lab's tools/car-lab/export_car_data.py) stores every
     ratio setting by its game name and the car's stock drivetrain chain: the settings go into
     their chain slots and the front and rear chains are averaged (ruling R51). Every other run
     stores the fixed `rest` and the adjustable `option`.

@@ -118,8 +118,9 @@ def gear_set(path):
 # The stored radius is the free (unloaded) one. A loaded tyre rolls on a slightly
 # smaller effective radius, so speed per rev is lower than the geometry suggests.
 # Fitted against measured in-game top speeds at their measured rev limiters (the runs and cars
-# are in calibration.json; calibration.py refits). export_car_data imports this one, so there is a single
-# copy; a test asserts it equals the refit.
+# are in calibration.json; calibration.py refits). The ACR Car Lab's exporter (acr-car-lab,
+# tools/car-lab) imports this one, so there is a single copy; tests here and there assert it equals
+# the refit.
 LOADED_RADIUS_FACTOR = 0.9812
 
 
