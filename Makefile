@@ -13,11 +13,11 @@
 #   make extract-catalogs    rebuild every car template's parameters block (checks the version first)
 #   make extract-setups      rebuild every car's bundled default setups (checks the version first)
 #   make charts-power        power/torque curves, and each template's engine_curve block
-#   make zip         rebuild dist/acr-setup-engineer-skill-<version>.zip (commit changes first)
-#   make check-zip   verify ZIP entries + that the filename version matches VERSION inside
-#   make release     create a GitHub draft release with the ZIP asset (edit TAG first)
+#   make skill       rebuild dist/acr-setup-engineer-<version>.skill (commit changes first)
+#   make check-skill verify the .skill file's entries + that the filename version matches VERSION inside
+#   make release     create a GitHub draft release with the .skill file attached (edit TAG first)
 #   make clean       remove dist/
-#   make all         test + zip (default)
+#   make all         test + skill (default)
 
 TAG ?= v0.1.0
 VERSION_FILE := .claude/skills/acr-setup-engineer/VERSION
@@ -28,8 +28,8 @@ VERSION_FILE := .claude/skills/acr-setup-engineer/VERSION
 PAKS ?=
 PAKS_FLAG = $(if $(PAKS),--paks "$(PAKS)",)
 
-# Version baked into the ZIP filename. Read from HEAD rather than the working tree because `zip`
-# archives HEAD — so the filename always matches the VERSION file *inside* the archive.
+# Version baked into the .skill filename. Read from HEAD rather than the working tree because
+# `skill` archives HEAD — so the filename always matches the VERSION file *inside* the archive.
 # Recursively expanded (=, not :=) so `release` sees the tag that stamp-version just committed,
 # rather than the value from when make started.
 #
@@ -37,24 +37,23 @@ PAKS_FLAG = $(if $(PAKS),--paks "$(PAKS)",)
 # invoked from PowerShell — where `2>/dev/null` and `||` are not valid and silently yield "dev".
 # Python is already a hard dependency, and this one-liner has no shell metacharacters.
 SKILL_VERSION = $(shell python -c "import subprocess as s; r = s.run(['git','show','HEAD:$(VERSION_FILE)'], capture_output=True, text=True); print(r.stdout.strip() or 'dev')")
-ZIP = dist/acr-setup-engineer-skill-$(SKILL_VERSION).zip
+SKILL_FILE = dist/acr-setup-engineer-$(SKILL_VERSION).skill
 
-.PHONY: all test zip check-zip release stamp-version clean charts charts-power \
+.PHONY: all test skill check-skill release stamp-version clean charts charts-power \
         extract extract-version check-game-version extract-catalogs extract-setups
 
-all: test zip
+all: test skill
 
 test:
 	python -m unittest discover -s tests -v
 
-zip:
-	python -c "import os; os.makedirs('dist', exist_ok=True)"
-	git archive --format=zip --prefix=acr-setup-engineer/ HEAD:.claude/skills/acr-setup-engineer \
-	  -o $(ZIP)
-	@echo "Built $(ZIP)"
+# The .skill file is what claude.ai takes under Customize -> Skills: a ZIP archive with the skill
+# folder at its top and files only (build_skill.py). claude.ai no longer takes a file named .zip.
+skill:
+	python build_skill.py $(SKILL_FILE)
 
-check-zip:
-	python check_zip.py $(ZIP)
+check-skill:
+	python check_skill.py $(SKILL_FILE)
 
 clean:
 	python -c "import shutil; shutil.rmtree('dist', ignore_errors=True)"
@@ -97,17 +96,17 @@ extract-setups: check-game-version
 .NOTPARALLEL:
 extract: extract-version extract-catalogs extract-setups charts-power
 
-# Stamps the release tag into VERSION and commits it, so the archived ZIP (built from HEAD's
+# Stamps the release tag into VERSION and commits it, so the .skill file (built from HEAD's
 # committed tree, not from a tag ref) self-reports the released version instead of "dev".
 stamp-version:
 	python -c "open(r'$(VERSION_FILE)', 'w', newline='\n').write('$(TAG)\n')"
 	git add $(VERSION_FILE)
 	git commit -m "release: stamp VERSION to $(TAG)"
 
-release: stamp-version test zip
+release: stamp-version test skill
 	git tag $(TAG)
 	git push origin main $(TAG)
-	gh release create $(TAG) $(ZIP) \
+	gh release create $(TAG) $(SKILL_FILE) \
 	  --title "$(TAG)" \
 	  --notes-file RELEASE_NOTES.md \
 	  --draft

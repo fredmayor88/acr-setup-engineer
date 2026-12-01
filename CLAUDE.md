@@ -63,7 +63,7 @@ This repo packages a **single self-contained Claude Skill** that builds car setu
     never generated.
 - [README.md](README.md) — end-user docs (claude.ai install + usage).
 - `car-charts/` — the power/torque chart PNG per car, generated from the ACR game files.
-  **Committed and served by public raw URL**, not bundled in the skill ZIP: a skill on claude.ai
+  **Committed and served by public raw URL**, not bundled in the `.skill` file: a skill on claude.ai
   has no way to push a local file into Notion, so the car page attaches the chart from its URL
   (which is also why the template stores a URL, not a path). Regenerate with `make charts`
   (`tools/torque-curves`); never hand-edit.
@@ -87,10 +87,13 @@ This repo packages a **single self-contained Claude Skill** that builds car setu
   built on `decode_setups.py`'s pinned struct schema for the presets asset); and stamps the current
   game version into `GAME_VERSION` (`write_game_version.py`) — so a game update is a re-run
   (`make extract`) instead of a fresh round of screenshots. See its README.
-- `Makefile` — `make zip` builds `dist/acr-setup-engineer-skill-<version>.zip`, where `<version>` is
+- `Makefile` — `make skill` builds `dist/acr-setup-engineer-<version>.skill` (`build_skill.py`),
+  the file claude.ai takes: a ZIP archive under the `.skill` extension, with the skill folder at
+  its top and files only. claude.ai's upload dialog takes a `.skill` file or a bare `SKILL.md`
+  and refuses a file named `.zip` (seen 2026-12-01). `<version>` is
   read from **HEAD's** `VERSION` file so the filename always matches the `VERSION` inside the
-  archive (`make check-zip` enforces that). On an unstamped checkout that's the previous release's
-  tag, so build the ZIP *after* `stamp-version` — which `make release` already does. `make clean`
+  archive (`make check-skill` enforces that). On an unstamped checkout that's the previous release's
+  tag, so build the file *after* `stamp-version` — which `make release` already does. `make clean`
   removes `dist/`. Cross-platform (Mac, Linux, WSL, and Windows from **both** Git Bash and
   PowerShell/cmd). **Keep recipes free of shell-specific syntax** — make uses cmd.exe when invoked
   from PowerShell, where `2>/dev/null`, `||`, `rm -rf` and `echo > file` all misbehave; do that work
@@ -115,7 +118,7 @@ model gets it right without judgement calls:
 
 ## Release procedure
 
-The skill is distributed as a ZIP release asset on
+The skill is distributed as a `.skill` file, a release asset on
 [GitHub](https://github.com/fredmayor88/acr-setup-engineer). The repo remote should point there.
 
 ```bash
@@ -132,14 +135,14 @@ For each release:
    bullet per change, optionally under a `What's new in vX.Y.Z:` line) — first review the full
    `git log`/`git diff` since the previous tag so no change is missed. Exclude maintainer-only
    churn (e.g. CLAUDE.md working notes, the VERSION stamp).
-3. `make check-zip` — verify entries use forward slashes, `SKILL.md` is at the top, and the
-   version in the ZIP filename matches the `VERSION` file inside it (run after
-   step 4 below produces a ZIP, or rerun once `make release` has).
+3. `make check-skill` — verify entries use forward slashes, `SKILL.md` is at the top, and the
+   version in the filename matches the `VERSION` file inside it (run after
+   step 4 below produces the `.skill` file, or rerun once `make release` has).
 4. `make release TAG=vX.Y.Z` — stamps `VERSION` to the tag and commits it (so the archived skill
    self-reports its release version — see *Skill version* in `SKILL.md`), runs `make test`,
-   rebuilds `dist/acr-setup-engineer-skill-vX.Y.Z.zip` from that committed tree, tags, pushes, and creates a
-   draft GitHub release with the ZIP attached.
-5. **Manual smoke test on claude.ai**: upload the ZIP (Settings → Customize → Skills → Create
+   rebuilds `dist/acr-setup-engineer-vX.Y.Z.skill` from that committed tree, tags, pushes, and creates a
+   draft GitHub release with the file attached.
+5. **Manual smoke test on claude.ai**: upload the `.skill` file (Settings → Customize → Skills → Create
    skill), attach min/max screenshots, say "onboard my car" — confirm Notion structure is
    created; then build a setup and check the mobile checklist and that the `Setups` row's
    `Skill version` matches the tag; attach a `.sav` and import (confirm `Skill version` is set
@@ -183,8 +186,8 @@ For each release:
 - **Plans are executed with `superpowers:subagent-driven-development` by default** — a fresh
   subagent per task, a review after each task, a whole-branch review at the end. Don't offer the
   inline option; go straight to it once the plan is approved.
-- After finishing a feature or request, **do not run `make test` or build the ZIP
-  (`make zip` / `make release`) by default** — only do so when explicitly instructed. These are
+- After finishing a feature or request, **do not run `make test` or build the `.skill` file
+  (`make skill` / `make release`) by default** — only do so when explicitly instructed. These are
   part of the release procedure above, not a routine post-task check.
 
 ### Car templates and charts: get it from the game files

@@ -249,9 +249,9 @@ Two channels talk to Notion on purpose: **writes** go through the claude.ai Noti
    and no setting changes that. The skill still works, and every car works fully; only your saved
    setups are read through the car's `Setup index` instead of the table (see
    [What's different on Claude's Free plan](#whats-different-on-claudes-free-plan)).
-3. **Add the skill.** Download **`acr-setup-engineer-skill-vX.Y.Z.zip`** (the latest version) from
+3. **Add the skill.** Download **`acr-setup-engineer-vX.Y.Z.skill`** (the latest version) from
    [Releases](../../releases). claude.ai → Settings → **Customize → Skills → Add skill** →
-   upload the ZIP.
+   upload the file.
 4. **Onboard your first car.** New chat: *"Onboard the Lancia Stratos HF for Assetto Corsa
    Rally."* This creates the whole Notion structure on first use.
 5. **Give the skill read access to Notion** (below) — 3 minutes, and reads become fast and
@@ -888,8 +888,8 @@ On Pro or Max, set **Network egress → All domains** (install step 2) and none 
 ```
 git clone https://github.com/fredmayor88/acr-setup-engineer.git
 make test
-make zip
-make check-zip
+make skill
+make check-skill
 ```
 
 ## Notes and sources
@@ -921,6 +921,6 @@ The skill source lives in [.claude/skills/acr-setup-engineer/](.claude/skills/ac
 a self-contained Claude Skill (`SKILL.md` + bundled `references/`, `car-templates/`,
 `car-setups/`, `car-troubleshooting/` and `GAME_VERSION`). It also works as a project skill in
 Claude Code. See
-[CLAUDE.md](CLAUDE.md) for the full release procedure; the short version: `make zip` builds
-`dist/acr-setup-engineer-skill-<version>.zip` (named after the `VERSION` file it contains), then
+[CLAUDE.md](CLAUDE.md) for the full release procedure; the short version: `make skill` builds
+`dist/acr-setup-engineer-<version>.skill` (named after the `VERSION` file it contains), then
 `make release TAG=vX.Y.Z` drafts the GitHub release.
