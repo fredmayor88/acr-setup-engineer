@@ -151,6 +151,12 @@ needs a citation to be raised; the mechanic's judgement of the stage is reason e
 > 2026-11-30 chose its toe sign on the old, wrong rule: its notes may claim the opposite direction —
 > go by the number and point that out. Any suggested value is likewise given as a screen number.
 
+> **Ride height** (`setup-tuning-principles.md` → *Ride height and travel*): judge
+> `Adjuster Ring` and `Spring Stiffness` as a pair, never the ring alone. Work out the setup's
+> height offset and the default's for the same surface. Well below the default's means little
+> room before the bump stops: say so when the stage has compressions, landings or heavy braking.
+> A suggested spring change always comes with the ring that goes with it.
+
 ### 6. Produce the review
 Talk like a mechanic to their driver: direct, plain words, no jargon the user hasn't used, no
 hedging. Structure it like this, and drop any section that has nothing to say:

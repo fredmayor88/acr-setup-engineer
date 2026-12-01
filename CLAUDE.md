@@ -157,6 +157,14 @@ For each release:
   `references/driving-feedback-interview.md` (the ladder is authored there and *referenced* from
   `setup-tuning-principles.md`, `build-setup.md`, `tweak-setup.md` and `SKILL.md` — keep those
   pointers, don't restate the order in several places).
+- **How the game's suspension works** (adjuster ring, stops, anti-roll bar, camber, toe) was read
+  from the game's code and data, not from guides. The rules live in
+  `references/setup-tuning-principles.md` → *Ride height and travel* (plus *Axles* and *Wheels —
+  alignment*); what was checked and how, in `game-versions/<version>.md` → *Suspension mechanics*;
+  a car's own numbers in `car-troubleshooting/<slug>.md` (the Lancia Stratos so far). The analysis
+  behind them (decompiled code, scripts, the model the numbers were computed with) is in the ACR
+  Car Lab repo: `research/game-files/FINDINGS.md` and `js/setups/derived.js`. After a game update,
+  re-check before carrying that section into the new version's notes.
 - **Flow diagrams live in the README as Mermaid**, not as images — they diff in review and can't
   go stale silently the way a PNG does. The hand-drawn `docs/*_flow.png` / `docs/knowledgeFlow.png`
   files are **superseded and no longer referenced**; don't re-add them. When a workflow changes,

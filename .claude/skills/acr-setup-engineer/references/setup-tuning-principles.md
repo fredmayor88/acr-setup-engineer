@@ -3,7 +3,8 @@
 The reasoning base for `build-setup`. These are **physics effects and consensus heuristics**
 for Assetto Corsa Rally (ACR), independent of any specific car — only the legal *ranges*
 differ per car (those come from the car's catalog). Synthesised from the in-game
-descriptions and several community tuning guides, critically filtered for physical soundness.
+descriptions and several community tuning guides, critically filtered for physical soundness;
+how the suspension settings work is read from the game's own code (*Parameters → Suspension*).
 
 ## How this fits together (layers & precedence)
 
@@ -172,6 +173,11 @@ rear). Higher pressure → smaller contact patch (front high pressure adds under
 precise, stable response. Pick per surface and per axle from these trade-offs, then balance by
 feel — there is no default direction. **Do not default to low pressures.**
 
+**Pressure is not a ride-height or suspension lever.** The game's tyre data gives each tyre a
+vertical stiffness that rises with pressure (about 3% per psi), but the tyre is many times stiffer
+than the suspension and its squash changes by well under a millimetre per psi. Set height with
+the ring and the spring (*Suspension → Ride height and travel*), never with pressure.
+
 **Target pressure is a game-version fact, not physics.** How the game's tyre model heats, wears
 and reads pressure changes between releases, so the pressure to aim at and how to reach it come
 from the **game version notes** (`python scripts/load_game_version_notes.py`, the layer right
@@ -208,22 +214,106 @@ controllable understeer.
 
 ### Suspension
 
-**Adjuster ring (ride height)** `[All]` — raises/lowers the chassis by moving the spring perch;
-it mostly changes the **damper's working length / suspension travel**, not spring force. Higher
-= more clearance and travel (prevents bottoming on rough ground) but higher CoG, more roll, a
-softer/less-responsive feel. Lower = lower CoG, less roll, sharper response, but more bottoming
-risk. **Never bottom out** — once the suspension is fully compressed it's rigid and the car
-skips. After a height change, re-check travel.
+#### Ride height and travel — how the game works them out `[All]`
+
+Read from the game's own suspension code and checked in the running game (game version notes →
+*Suspension mechanics*). The code is the same for every car; only the numbers differ per car.
+
+**What the game does**
+
+1. Every car has a **design height**: the height its suspension is drawn at in the game files. The
+   adjuster ring, the stops, camber and toe are all measured from it.
+2. At rest each spring carries a fixed force, **F**: that corner's share of the car's weight (with
+   fuel and crew aboard), through the suspension's lever. A spring carrying F is squashed by
+   `F ÷ Spring Stiffness`.
+3. **The `Adjuster Ring` is the spring's seat.** Its value (metres) is how far the spring is
+   squashed when the car sits at its design height. The game adds it to the spring and to nothing
+   else.
+4. **The damper, the bump stop and the droop stop do not move with the ring.** The stops are
+   rubber blocks at fixed points of the suspension's stroke (on most cars, on the damper), so the
+   wheel travel between them is fixed for the car. **No setting adds travel.**
+
+**The height offset — one number per axle**
+
+`height offset = Adjuster Ring − F ÷ Spring Stiffness` (metres, measured at the spring)
+
+- `0`: the car sits at its design height. Positive: above it by that much. Negative: below it.
+- Two setups of the same car with the same height offset sit at the same height.
+- At the wheel the change is the same or bigger: `× 1` where the spring sits at the wheel (a
+  strut), more where it works through a lever (`× 1.7` on the Lancia Stratos's front).
+- Example (Stratos front, F = 3250): the Tarmac default, ring `0.050` with spring `65000`, gives
+  `0.050 − 0.050 = 0`. The Gravel default, `0.115` with `35000`, gives `0.115 − 0.093 = +0.022`:
+  22 mm higher at the spring, 37 mm higher at the wheel.
+
+**Where F comes from** (one value per axle)
+
+- The car has a `car-troubleshooting/` file with suspension numbers (the Lancia Stratos): use the F
+  given there. It is measured.
+- Any other car: **estimate** it. `F = Spring Stiffness × Adjuster Ring` of the car's **design
+  setup**: the bundled **Tarmac** default (`python scripts/load_default_setup.py --car <slug>
+  --surface Tarmac`; for a screenshot car, its stored Tarmac default), except on the **Alpine
+  A110** and the **Fiat 131 Abarth**, where it is the **Gravel** default (those two cars' own data
+  is built around their gravel values). That the design setup sits exactly at the design height is
+  measured on the Stratos only, so tell the user the result is an estimate.
+- A car with no `Spring Stiffness` setting: only the ring moves the height, 1 for 1 at the spring.
+  No F is needed.
+
+**Rules**
+
+1. **`Adjuster Ring` and `Spring Stiffness` are one decision per axle.** The same weight squashes a
+   softer spring more, so a softer spring makes the car sit **lower** and a stiffer one **higher**.
+   Never change a spring without setting that axle's ring in the same step.
+2. **To keep the height when the spring changes**, keep the height offset:
+   `new ring = old ring + F ÷ new spring − F ÷ old spring`. Softer spring ⇒ the ring goes up.
+   Example with F = 3250: spring `65000` → `57500`, ring `0.050` ⇒
+   `0.050 + 0.0565 − 0.0500 = 0.0565`, so `0.057`.
+3. **To raise or lower the car on purpose**, apply rule 2 first, then add or take off ring: `0.001`
+   is 1 mm at the spring, and 1 mm or more of ride height.
+4. **Never read the ride height off the ring alone.** A big ring on a soft spring and a small ring
+   on a stiff spring can sit at the same height (Stratos front: `0.093` with `35000` and `0.050`
+   with `65000`). Compare **height offsets**: against the bundled default for the surface, or
+   against the setup you start from.
+5. **Raising the car moves travel from droop to bump; lowering moves it back.** Higher: more room
+   before the bump stop and more ground clearance, but the wheels reach the droop stop sooner over
+   crests and holes, the centre of gravity is higher and the car rolls more. Lower: the reverse,
+   with less room before the bump stop.
+6. **A corner on its bump stop is no longer on its spring.** The rubber gets steeply stiffer as it
+   is squashed: within a few millimetres the corner is several times stiffer (Stratos front: from
+   22 to over 150 kN/m in 5 mm). The driver feels a bang or a sudden harshness, and that axle loses
+   grip: front on its stops ⇒ understeer, rear ⇒ oversteer. Suspect it when a setup's height offset
+   is well below the default's for the surface, or when bottoming began after a spring was
+   softened: **raise the ring first, before touching the dampers.**
+7. **A height change also changes camber and toe** (*Wheels — alignment* below): re-check both
+   after it.
+
+**Adjuster ring** `[All]` — the spring's seat, in metres (`0.001` = 1 mm); what it does and the
+rules for it are in *Ride height and travel* above. Higher = the car sits higher: more clearance
+and more room before the bump stop, but less droop travel, a higher CoG, more roll, a
+softer/less-responsive feel. Lower = lower CoG, less roll, sharper response, but less room before
+the bump stop. It changes neither the spring's stiffness nor the total travel. **Never bottom
+out** — a corner on its bump stop is close to rigid and the car skips.
 
 **Spring stiffness** `[All]` — sets suspension frequency and bump absorption. Softer = more
 absorption, predictability, and grip on rough ground, but more body movement/oscillation and
 bottoming risk; stiffer = responsive, less roll, but on rough terrain it skips and loses
 contact. Stiffer **front** → understeer; stiffer **rear** → oversteer (and vice-versa). A
 slightly higher rear frequency helps the rear track the front over bumps.
-- `[FWD/RWD]` keep the **driven axle softer** than the other.
+- `[All]` **A spring change moves the ride height** — set the ring with it (*Ride height and
+  travel*, rules 1–3).
+- `[All]` **The number is the spring's own rate, not the rate at the wheel.** The wheel feels about
+  `stiffness × (motion ratio)²`, and the motion ratio differs per axle and per car (Stratos: front
+  0.58, so `65000` at the spring is 22 kN/m at the wheel; rear 0.96, so `42500` is 39 kN/m).
+  **Never compare a front spring number with a rear one, or one car's with another's.** Compare
+  each axle with its own default ("one step softer than the default").
+- `[All]` A spring pushes its wheel down only over its own squash (`F ÷ stiffness`); no car in the
+  game has a working helper spring. So a stiffer spring stops pushing earlier in droop, and the
+  wheel leaves the ground sooner over crests.
+- `[FWD/RWD]` lean the **driven axle softer**: move it softer from its own default before the
+  other axle. The two numbers cannot be compared directly (see above).
 - `[All]` the **heavier (engine) axle** wants slightly more stiffness as a helper to damping.
 - `[All]` pair height with stiffness: "raise + soften" for rough/cut stages, "lower + stiffen"
-  for smooth tarmac.
+  for smooth tarmac. Softening alone already lowers the car, so "raise + soften" means the ring
+  goes up by rule 2 **plus** the extra height.
 
 ### Dampers
 
@@ -231,6 +321,11 @@ Four settings = compression (**bump**) and extension (**rebound**), each **slow*
 `[All]` **Slow** = chassis movements from driver inputs (braking dive, cornering, gentle
 surface changes); **fast** = wheel movements from terrain (bumps, kerbs, jumps, vibration).
 Bump is usually set lower than rebound (the spring already resists compression).
+
+`[All]` **Damper values are at the damper, not at the wheel.** Like the spring's, they work
+through the suspension's lever, which differs per axle and per car. Don't compare a front damper
+number with a rear one; compare each axle with its own default. The adjuster ring does not move
+the damper or its stops (*Ride height and travel*).
 
 - **Slow bump** ↑ → slows body movement for control; too high feels unresponsive and "pumps".
 - **Slow rebound** ↑ → controls body motion/stability after inputs; too high stops the
@@ -261,6 +356,17 @@ wheel can follow the terrain independently (more contact, more traction); too st
 the car skippy. Tune ARBs **after ride height and springs are settled, before the dampers** — they
 are a fine-rotation lever, not a survival one (see the fix-order ladder under *Workflow /
 methodology*).
+
+**How the game works the bar out** (game version notes → *Suspension mechanics*): it is a spring
+between the two wheels of the axle, acting straight at the wheels:
+`force = ARB stiffness × the height difference between the two wheels`. What follows:
+- **The number is already a rate at the wheel** (N/m), with no lever in between. So, unlike spring
+  numbers, a front and a rear ARB number are in the same unit and can be set side by side.
+- **In roll the bar adds `2 × its value` to each wheel's rate** (the two wheels move opposite
+  ways, so the difference is twice one wheel's travel). Over a one-wheel bump it adds `1 ×`.
+- **Next to the springs it is usually the smaller part**, which is why it is a fine lever (Stratos
+  Tarmac default: the front bar is about a quarter of the front's roll stiffness, the rear bar
+  about a tenth). `0` = no bar: the two wheels are independent.
 
 ### Differential (LSD)
 
@@ -341,11 +447,29 @@ contact patch mid-corner. Run **more camber at the front** than the rear (the fr
 and carries the engine on front-engined cars); too much hurts straight-line and braking grip and
 overheats the inner edge. Use **more camber on twisty stages**, less on fast/straight ones.
 
+> **The camber setting is the camber at the design height** (game version notes → *Suspension
+> mechanics*; design height: *Ride height and travel*). The game tilts the wheel by the setting on
+> top of what the suspension's own geometry does, and that geometry usually adds negative camber
+> as the car sits lower and takes it away as it sits higher (Stratos front: about 0.35° per
+> 10 mm). So a car raised for gravel runs less negative camber than its setting says. After a
+> height change, move the setting to get the real camber back.
+
 **Toe** — front **toe-out** sharpens turn-in and helps the fronts roll into the corner when
 sideways; front toe-in adds straight-line stability but resists turning (understeer). Rear
 **toe-in** stabilises the exit and stops the rear getting squirrelly under power (especially
 `[RWD]`); rear toe-out adds rotation/oversteer. **Don't overdo toe** — it scrubs and slows the
 car. Rally default: **front toe-out + rear toe-in**.
+
+> **The toe value is a length, not an angle.** It is how much the game lengthens or shortens the
+> wheel's toe rod, in metres (`0.001` = 1 mm; game version notes → *Suspension mechanics*). What
+> follows:
+> - **The angle per millimetre depends on the car** (Stratos front: `0.001` = 0.49° per wheel, so
+>   one step of `0.0001` = 0.05°), and so does the range (±`0.001` on some cars, ±`0.01` on
+>   others). Never carry a toe value from one car to another. Judge a value against that car's
+>   range and default, and remember that the same number front and rear is not the same angle.
+> - **The setting is the toe at the design height.** On some suspensions a height change adds toe
+>   of its own (Stratos front: about 0.25° of toe-in per wheel for 10 mm higher). After a height
+>   change, re-check toe.
 
 > **Sign in ACR:** **positive = toe-in** (wheels point inwards), **negative = toe-out**. So the
 > rally default above is entered as **front negative, rear positive**; "more toe-out" means moving
@@ -439,6 +563,11 @@ written guides: Sportskeeda (tyre-choice and per-stage setups), OverTake (Monte-
 tips), and BoxThisLap (v0.4 Impreza setup). Advice was filtered for physical soundness;
 single-creator opinions and non-handling tips were dropped.
 
+The suspension mechanics (*Ride height and travel*, how the anti-roll bar is worked out, what the
+camber and toe settings are) are not from guides: they were read from the game's own code and
+data, and where the car rests and the toe sign were also measured in the running game. The game
+version notes → *Suspension mechanics* say what was checked and how.
+
 **Build-dependent — re-confirm after ACR updates:** compound **behaviour**, the tyre
-**heating/pressure** model, and **bump/rebound transition** behaviour. ACR's tyre/physics model
-changes between builds.
+**heating/pressure** model, **bump/rebound transition** behaviour, and the suspension mechanics
+above. ACR's tyre/physics model changes between builds.

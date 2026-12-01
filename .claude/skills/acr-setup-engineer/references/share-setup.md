@@ -48,8 +48,8 @@ never writes to Notion.
    - Skip any parameter whose value is blank or absent in this setup row — don't show
      empty lines.
    - Omit a section entirely if it has no non-blank values.
-   - Append the `Unit` label after the value with a space (e.g. `120 mm`, `-1.5 °`,
-     `57700 N/m`). If `Unit` is blank, omit it.
+   - Append the `Unit` label after the value with a space (e.g. `0.057 m`, `-1.5 °`,
+     `57500 N/m`). If `Unit` is blank, omit it.
 
 4. **Output the snippet** inside a fenced code block so it is easy to select and copy.
    Lead with a header line: `{Car} · {Setup name}`, or `{Car} · {Stage} · {Setup name}` when the
@@ -77,16 +77,16 @@ Lancia Stratos HF · alsace dry fast
 Gear set: 2
 
 [Suspensions]
-Front ride height: 120 mm
-Spring stiffness front: 57700 N/m
-Rear ride height: 125 mm
-Spring stiffness rear: 50000 N/m
+Adjuster Ring Front: 0.057 m
+Spring Stiffness Front: 57500 N/m
+Adjuster Ring Rear: 0.065 m
+Spring Stiffness Rear: 42500 N/m
 ARB front: 3
 ARB rear: 2
 Camber front: -1.5 °
 Camber rear: -1.0 °
-Toe front: -0.1 °
-Toe rear: 0.1 °
+Toe Front: -0.0005 m
+Toe Rear: 0.0005 m
 
 [Brakes]
 Brake balance: 58 %
@@ -100,8 +100,10 @@ Note: in ACR positive toe = toe-IN, negative = toe-OUT. Enter these values exact
 Built with: Sonnet 4.6/normal
 ```
 
-(In this example the front toe `-0.1` is toe-**out** and the rear `0.1` is toe-**in** — the usual
-rally alignment.)
+(In this example the front toe `-0.0005` is toe-**out** and the rear `0.0005` is toe-**in** — the
+usual rally alignment. The example shows the format; a real snippet has exactly the settings and
+units of the car's catalog. ACR has no ride-height setting: the `Adjuster Ring` and
+`Spring Stiffness` set it together, and toe is a length in metres, not degrees.)
 
 ## Rules
 - Never write to or modify Notion — this workflow is strictly read-only.

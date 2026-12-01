@@ -90,7 +90,10 @@ Shared knowledge (read as needed):
   *Matching a car name*). Whenever a
   workflow loads its guideline layers, **check this folder and, if a file matches the car, read it**;
   it is a **guideline layer that overrides the base principles** for the symptoms it names (see the
-  *Layered guidelines* core rule).
+  *Layered guidelines* core rule). A file can also carry the car's **suspension numbers** read from
+  the game files (`car-troubleshooting/lancia-stratos.md`: the force each spring carries, where the
+  bump stops are, the ring for each spring, degrees of toe per millimetre); they replace the
+  estimates of `references/setup-tuning-principles.md` → *Ride height and travel* for that car.
 - `game-versions/` — bundled **per-game-version tuning notes**, one markdown file per version
   (`game-versions/0.6.md`), hand-written by the maintainer after each game release. Found with
   `scripts/load_game_version_notes.py` (exact `GAME_VERSION`, else the newest lower version, said
@@ -467,8 +470,11 @@ its own `Parameters` page (`references/edit-catalog.md`).
   through the middle), **exit** (back on the throttle). Weight moves forward under braking, so the
   front governs entry; it moves back on power, so the rear governs exit. Every balance symptom
   resolves to a phase.
-- **Adjuster ring** = ride height. **Gear set** picks a ratio family; **primary gear** = the
-  final-drive pair.
+- **Adjuster ring** = the spring's seat: a higher value makes the car sit higher. It adds no
+  travel, and ride height is the ring **and** the spring together: a softer spring lowers the car
+  unless the ring goes up with it (`references/setup-tuning-principles.md` → *Ride height and
+  travel*).
+- **Gear set** picks a ratio family; **primary gear** = the final-drive pair.
 - **LSD ramp (power/coast)**: lower angle = more lock. **Preload / plates** = base lock / number
   of friction plates.
 - **ARB**: front stiffer → understeer; rear stiffer → oversteer.

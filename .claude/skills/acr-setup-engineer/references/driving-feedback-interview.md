@@ -218,7 +218,10 @@ and skips.*
 
 Follow-up: **where on the stage?** (Landings and compressions specifically, or everywhere?)
 
-Ranked causes: ride height too low, springs too soft, fast bump too low.
+Ranked causes: ride height too low, springs too soft, fast bump too low. Ride height is the ring
+**and** the spring together: a softer spring lowers the car unless the ring went up with it
+(`setup-tuning-principles.md` → *Ride height and travel*). If the bottoming began after a spring
+was softened, raise the ring first.
 
 **Floaty / skating**
 > "After a bump or a crest, did the car keep moving around instead of settling straight away?"

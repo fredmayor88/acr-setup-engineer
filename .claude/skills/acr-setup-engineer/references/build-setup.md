@@ -353,7 +353,9 @@ would rather just have a setup now, build one.
       stage, a dry compound in wet/snow conditions. The heaviest flag: tyre sits at the top of the
       fix-order ladder, so everything downstream of it is being judged on the wrong grip level.
    2. **Whole-car regime mismatch** — tarmac-low ride height with stiff springs/ARBs on gravel or
-      snow, or the reverse (gravel-high and floppy on tarmac).
+      snow, or the reverse (gravel-high and floppy on tarmac). Ride height is the ring **and** the
+      spring together, never the ring alone (`setup-tuning-principles.md` → *Ride height and
+      travel*).
    3. **Values pinned at a range extreme** with no plausible reason for this surface.
    4. **Internal incoherence** per the reference above.
 
@@ -482,6 +484,12 @@ would rather just have a setup now, build one.
      **setup-screen number**: toe-out ⇒ **negative**, toe-in ⇒ **positive**. Read a baseline's /
      reference's stored toe the same way (positive = toe-in). Never convert a stored value — flag it
      in the report (step 12) instead.
+   - **Ride height is the ring and the spring together** (`setup-tuning-principles.md` → *Ride
+     height and travel*). A spring change moves the ride height, so whenever you change
+     `Spring Stiffness` on an axle, set that axle's `Adjuster Ring` in the same step by the rules
+     there: from the table in the car's `car-troubleshooting/` file when it has one, else from the
+     estimate. Report the pair as one move, with what it does to the height (`keeps the height`,
+     or `about N mm higher/lower`). Never judge a ride height from the ring alone.
 
    If a parameter is pulled in conflicting directions by two
    authored layers (global/surface/per-car guidelines vs. the stated intent) in a way that

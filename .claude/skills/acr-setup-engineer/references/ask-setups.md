@@ -57,7 +57,12 @@ pressure target, which compound lasts a stage) from the game version notes —
   standing trap**: in ACR **positive = toe-in, negative = toe-out** (this skill once said the
   opposite; that was wrong). Answer any toe-direction question from that line
   (`parameter-reference-template.md` → *Toe*, `SKILL.md` → *ACR's toe sign*), and say the direction in
-  words whenever you explain or quote a toe value.
+  words whenever you explain or quote a toe value. **Ride height is the second trap**: the
+  adjuster ring raises the car but adds no travel, a softer spring lowers the car, and a toe value
+  is a length, not an angle. Answer questions on the ring, ride height, travel, bump stops, and
+  what the camber and toe numbers mean from `setup-tuning-principles.md` → *Ride height and
+  travel* and *Wheels — alignment* (and the car's `car-troubleshooting/` file when it has
+  suspension numbers), not from general knowledge of real cars.
 - **"Basic rules for X?"** → give the heuristics: the *Balance cheat-sheet (which way to push)*,
   the *General rule* ("stiffer where you want less grip/more response; softer where you want more
   grip/compliance"), and the *Workflow / methodology* ordering (tyre first → survival before

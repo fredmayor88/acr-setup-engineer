@@ -171,6 +171,12 @@ Each time the user gives feedback, run one round — **all in chat, no Notion wr
   by this skill before 2026-11-30, its toe sign was chosen on the old, wrong rule — say so before
   changing toe. Whenever a round's change table contains a toe row, append one line under it:
   *"Toe: the proposed `{value}` is toe-**{in/out}** (in ACR positive = toe-in)."*
+- **Spring and ride-height changes** (`setup-tuning-principles.md` → *Ride height and travel*). A
+  spring change moves the ride height. Whenever a round changes `Spring Stiffness`, put that
+  axle's `Adjuster Ring` in the same change table, set by the rules there (the table in the car's
+  `car-troubleshooting/` file when it has one, else the estimate), and say in its reason what it
+  does to the height ("keeps the height", "about N mm higher"). When the driver reports bottoming,
+  compare the working setup's height offset with the default's before touching the dampers.
 - **Apply the changes to the in-chat working setup** — the proposed values become the new current
   values, so the **next** round's "Current" column reflects everything so far. Then tell the user
   to **test in-game and report back**, and iterate. **Do not write to Notion.**
