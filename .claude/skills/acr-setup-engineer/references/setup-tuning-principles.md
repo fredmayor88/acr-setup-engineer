@@ -216,8 +216,9 @@ controllable understeer.
 
 #### Ride height and travel — how the game works them out `[All]`
 
-Read from the game's own suspension code and checked in the running game (game version notes →
-*Suspension mechanics*). The code is the same for every car; only the numbers differ per car.
+Read from the game's own suspension code and checked in the running game on one car (game
+version notes → *Suspension mechanics*). The code is the same for every car; only the numbers
+differ per car, and every bundled car's numbers are in its `car-troubleshooting/` file.
 
 **What the game does**
 
@@ -229,9 +230,15 @@ Read from the game's own suspension code and checked in the running game (game v
 3. **The `Adjuster Ring` is the spring's seat.** Its value (metres) is how far the spring is
    squashed when the car sits at its design height. The game adds it to the spring and to nothing
    else.
-4. **The damper, the bump stop and the droop stop do not move with the ring.** The stops are
-   rubber blocks at fixed points of the suspension's stroke (on most cars, on the damper), so the
-   wheel travel between them is fixed for the car. **No setting adds travel.**
+4. **The damper, the bump stop and the droop stop do not move with the ring.** The stops sit at
+   fixed points of the suspension's stroke, so the wheel travel between them is fixed for the
+   car. **No setting adds travel.** A bump stop is a rubber block: on the damper on most cars, on
+   a point of its own on a few. A droop stop is a small rubber on the damper, or on a few cars a
+   strap that goes tight.
+5. **The car does not have to rest at its design height.** It rests where its springs hold its
+   weight. On most cars the default setups put it within a few millimetres of the design height
+   (the Tarmac default) or well above it (the Gravel default). The car's file says where each
+   default sits.
 
 **The height offset — one number per axle**
 
@@ -247,14 +254,14 @@ Read from the game's own suspension code and checked in the running game (game v
 
 **Where F comes from** (one value per axle)
 
-- The car has a `car-troubleshooting/` file with suspension numbers (the Lancia Stratos): use the F
-  given there. It is measured.
-- Any other car: **estimate** it. `F = Spring Stiffness × Adjuster Ring` of the car's **design
-  setup**: the bundled **Tarmac** default (`python scripts/load_default_setup.py --car <slug>
-  --surface Tarmac`; for a screenshot car, its stored Tarmac default), except on the **Alpine
-  A110** and the **Fiat 131 Abarth**, where it is the **Gravel** default (those two cars' own data
-  is built around their gravel values). That the design setup sits exactly at the design height is
-  measured on the Stratos only, so tell the user the result is an estimate.
+- **A bundled car**: its `car-troubleshooting/` file has a *Suspension numbers* section. Use the
+  F given there, and its table of the ring for each spring. On the Lancia Stratos F is measured in
+  the running game. On every other car it is worked out from the game's files and the car's
+  weight: say so when the user asks how sure a number is.
+- **A car with no such file** (a screenshot car): **estimate** it. `F = Spring Stiffness ×
+  Adjuster Ring` of its stored **Tarmac** default. This assumes that default sits at the design
+  height, which is close on most cars and wrong on a few, so tell the user the result is an
+  estimate.
 - A car with no `Spring Stiffness` setting: only the ring moves the height, 1 for 1 at the spring.
   No F is needed.
 
@@ -279,7 +286,8 @@ Read from the game's own suspension code and checked in the running game (game v
    with less room before the bump stop.
 6. **A corner on its bump stop is no longer on its spring.** The rubber gets steeply stiffer as it
    is squashed: within a few millimetres the corner is several times stiffer (Stratos front: from
-   22 to over 150 kN/m in 5 mm). The driver feels a bang or a sudden harshness, and that axle loses
+   23 to over 120 kN/m in 5 mm). The rubber's own push stops rising once it is squashed to 70 % of
+   its length, and at 85 % the game makes the corner rigid. The driver feels a bang or a sudden harshness, and that axle loses
    grip: front on its stops ⇒ understeer, rear ⇒ oversteer. Suspect it when a setup's height offset
    is well below the default's for the surface, or when bottoming began after a spring was
    softened: **raise the ring first, before touching the dampers.**

@@ -30,8 +30,8 @@ default sits about 38 mm higher at both ends (floor level, about 132 mm).
 | **F**, the force each spring carries at rest | 3250 N | 2760 N |
 | Ride height gained per `0.001` of ring | 1.7 mm | 1.0 mm |
 | Room before the bump stop, at the design height | 26 mm | 56 mm |
-| Room before the droop stop, at the design height | 88 mm | 86 mm |
-| Wheel travel between the two stops (fixed) | 114 mm | 142 mm |
+| Room before the droop stop, at the design height | 93 mm | 86 mm |
+| Wheel travel between the two stops (fixed) | 119 mm | 142 mm |
 
 "Room" is wheel travel. A car sitting `h` mm above the design height has `h` mm more room before
 the bump stop and `h` mm less before the droop stop.
@@ -72,11 +72,11 @@ numbers cannot: the front spring works through a lever, the rear one sits on a s
 3. Multiply by 1.7 (front) or 1.0 (rear), then by 1000: that many mm above (+) or below (−) the
    design height.
 4. Room before the bump stop = 26 (front) or 56 (rear) plus that number. Room before the droop
-   stop = 88 (front) or 86 (rear) minus it.
+   stop = 93 (front) or 86 (rear) minus it.
 
 Examples, front axle:
 - Gravel default, ring `0.115` with spring `35000`: `0.115 − 0.093 = +0.022` ⇒ +37 mm ⇒ 63 mm
-  before the bump stop, 51 mm before the droop stop.
+  before the bump stop, 56 mm before the droop stop.
 - Tarmac default with the spring one step softer (`57500`) and the ring left at `0.050`:
   `0.050 − 0.057 = −0.007` ⇒ −12 mm ⇒ 14 mm before the bump stop.
 - Two steps softer (`50000`), ring still `0.050`: `0.050 − 0.065 = −0.015` ⇒ −26 mm ⇒ nothing
@@ -87,13 +87,13 @@ old setup's height offset to it.
 
 ### The bump stops
 
-- On its bump stop the front corner goes from 22 kN/m to about 150 kN/m within 5 mm, and about
-  200 kN/m at 10 mm. The rear goes from about 49 kN/m (its rate rises a little on the way there)
-  to about 240 kN/m within 5 mm.
+- On its bump stop the front corner goes from 23 kN/m to about 125 kN/m within 5 mm, and about
+  145 kN/m at 10 mm. The rear goes from about 49 kN/m (its rate rises a little on the way there)
+  to about 205 kN/m within 5 mm.
 - At the design height a front wheel reaches its stop with about 600 N (60 kg) more load than at
   rest. A rear wheel needs about 2500 N more.
-- The front stop is unusually close: 15 mm from the damper's design position. On the eleven other
-  cars whose front suspension was read from the game files it is 40 to 110 mm.
+- The front stop is unusually close: 15 mm from the damper's design position. On the other cars
+  with the front stop on the damper it is 32 to 110 mm.
 
 ### Camber and toe against height
 

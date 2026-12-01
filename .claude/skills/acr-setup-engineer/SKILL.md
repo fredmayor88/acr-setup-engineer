@@ -84,16 +84,17 @@ Shared knowledge (read as needed):
   matches the car by name, whatever the car's `Catalog source:` line says** — a screenshot car
   and a forked car get them from there too, never from their `Parameters` page. See
   `references/notion-structure.md` → *Engine chart and gearing tool*.
-- `car-troubleshooting/` — bundled per-car **symptom→fix** knowledge, one markdown file per car
+- `car-troubleshooting/` — bundled per-car knowledge, one markdown file per car
   (e.g. `car-troubleshooting/lancia-037-evoluzione-2-1984.md`), matched to the car the same way as a
   template (matched on the `car:` name by `references/onboard-car.md` step 1 →
   *Matching a car name*). Whenever a
   workflow loads its guideline layers, **check this folder and, if a file matches the car, read it**;
   it is a **guideline layer that overrides the base principles** for the symptoms it names (see the
-  *Layered guidelines* core rule). A file can also carry the car's **suspension numbers** read from
-  the game files (`car-troubleshooting/lancia-stratos.md`: the force each spring carries, where the
-  bump stops are, the ring for each spring, degrees of toe per millimetre); they replace the
-  estimates of `references/setup-tuning-principles.md` → *Ride height and travel* for that car.
+  *Layered guidelines* core rule). Every bundled car's file carries its **suspension numbers** from
+  the game files (the force each spring carries, where the bump stops are, the ring for each
+  spring, where the default setups sit, degrees of toe per millimetre); a few also carry
+  **symptom→fix** entries. The numbers are what `references/setup-tuning-principles.md` → *Ride
+  height and travel* works with for that car.
 - `game-versions/` — bundled **per-game-version tuning notes**, one markdown file per version
   (`game-versions/0.6.md`), hand-written by the maintainer after each game release. Found with
   `scripts/load_game_version_notes.py` (exact `GAME_VERSION`, else the newest lower version, said
