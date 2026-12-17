@@ -1,5 +1,11 @@
 # ACR Setup Engineer
 
+> [!IMPORTANT]
+> **This repository is archived.** Check ACR Setup Studio instead:
+>
+> - The page: https://acr-setup-studio.fredmayor.me
+> - The repository: https://github.com/fredmayor88/acr-setup-studio
+
 **Turns Claude into your own rally setup mechanic — for Assetto Corsa Rally.**
 
 You describe what the car did. In your own words. It works out which setting is doing it,
